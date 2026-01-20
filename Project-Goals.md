@@ -93,6 +93,47 @@ Welcome to the team! This roadmap is designed to take SCNOTES from a basic local
 
 ---
 
+## 🐍 Backend Roadmap (4 Weeks) with Python FastAPI
+**Focus**: High-Performance APIs, Type Safety, and Scalable Data.
+
+### Week 1: Environment & Auth Foundation
+*   **Goal**: Setup the FastAPI server and handle User security.
+*   **Tasks**:
+    1.  Initialize a virtual environment (`venv`) and install `fastapi`, `uvicorn`, and `motor` (for MongoDB).
+    2.  Connected to **MongoDB Atlas** (Free Tier).
+    3.  Implement User Sign-up and Login using **OAuth2 + JWT**.
+*   **Hints**: 
+    - Use `Passlib` with `bcrypt` for password hashing.
+    - FastAPI has built-in support for security—check the "Security" section in the docs!
+
+### Week 2: CRUD API (Create, Read, Update, Delete)
+*   **Goal**: Build the core endpoints for note management.
+*   **Tasks**:
+    1.  Define **Pydantic Models** for `Note` and `User`.
+    2.  Build endpoints: `GET /notes`, `POST /notes`, `PUT /notes/{id}`, `DELETE /notes/{id}`.
+    3.  Implement a "Dependency" to extract the current user from the JWT token.
+*   **Hints**:
+    - Use `Annotated[User, Depends(get_current_user)]` to protect your routes.
+
+### Week 3: Search & Slack Integration
+*   **Goal**: Advanced data retrieval and connections.
+*   **Tasks**:
+    1.  **Full-Text Search**: Implement a search endpoint using MongoDB's `$text` index.
+    2.  **Slack Integration**: Create a `POST /notes/{id}/share` endpoint.
+    3.  **Pinned Logic**: Create a boolean field `is_pinned` and sort results by it.
+*   **Hints**:
+    - Use the `httpx` library in Python to send the POST request to Slack's API.
+
+### Week 4: Deployment & Docs
+*   **Goal**: Finalize and go live.
+*   **Tasks**:
+    1.  **Middleware**: Setup **CORS Middleware**.
+    2.  **Optimization**: Ensure all DB calls are `async`.
+    3.  **Deployment**: Deploy to **Render.com** or **Railway.app**.
+*   **Hints**:
+    - Every FastAPI app comes with `/docs` automatically!
+
+---
 ## 🛠️ Recommended Free Tools
 - **Frontend**: [Vercel](https://vercel.com/) (Hosting), [Figma](https://www.figma.com/) (Design).
 - **Backend**: [Render](https://render.com/) (Hosting), [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) (Database).
